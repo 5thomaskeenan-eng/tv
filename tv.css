@@ -84,3 +84,21 @@ main{justify-content:flex-end;padding-bottom:5vh}
 footer{font-size:.84em}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.java #sky{background:linear-gradient(0deg,#070512dc,transparent 30%,transparent 77%,#070516b0),linear-gradient(90deg,#090615f7 0%,#0b071dd7 27%,#0b071c46 63%,transparent),url('eclipse.jpg') center / cover no-repeat}
+.java h1{font-size:10vh;letter-spacing:-.062em}
+.java p{font-size:1.13em}
+.java #home{width:24.6em}
+.java .primary{background:#cbb3ff}
+.java #minor{margin:1em 0 .45em}
+#legal{font-size:.77em;max-width:29em;color:#cbc7db;text-shadow:0 2px 3px #070517}
+.guide .menu{width:33em}
+.guide .menu p{font-size:.95em;margin:0 0 .85em}
+.guide .menu strong{display:block;color:var(--accent);margin-bottom:.28em}
+.guide .menu span{display:block}
+@media(max-aspect-ratio:6/5){
+ .java #sky{background:linear-gradient(0deg,#0b0719 0%,#0b0719f7 32%,#0b071955 74%,#0c0a2099),url('eclipse.jpg') 61% 0 / auto 70% no-repeat}
+ .java #home{width:100%}.java h1{font-size:12vw}.java p{font-size:1em}
+ .java #minor{justify-content:flex-start}.java #links button{font-size:.84em}
+ .guide .menu{width:100%}
+}
+@media (max-height:530px) and (orientation:landscape){.java #home{max-width:54vw}.java #minor{margin:.5em 0}.java p{font-size:1em}}

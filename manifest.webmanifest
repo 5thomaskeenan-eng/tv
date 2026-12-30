@@ -1,6 +1,6 @@
 {
-  "name": "SX WebCraft",
-  "short_name": "WebCraft",
+  "name": "Singularity X",
+  "short_name": "SX",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -134,18 +134,63 @@
       if (b.offsetTop + b.offsetHeight - c.offsetTop > c.scrollTop + c.clientHeight - 5) c.scrollTop = b.offsetTop + b.offsetHeight - c.offsetTop - c.clientHeight + 10;
     }
   }
+  const javaEntry = location.protocol === "https:" || location.protocol === "http:";
+  function goJava(check) {
+    if (navigator.onLine === false) {
+      const box = page("offline", "You’re offline", "Connect to the internet to open Java or run the device check.", "Singularity X");
+      btn(box, "retryJava", "Try again", () => goJava(check), "play", "", "primary");
+      backBtn(box, () => portal());
+      pick();
+      return;
+    }
+    location.assign(check ? "https://singularityx.pages.dev/#java-check" : "https://singularityx.pages.dev/#mobile");
+  }
+  function portal(f) {
+    if (!javaEntry) {
+      refresh();
+      return;
+    }
+    const box = page("portal", "Singularity X", "Minecraft Java Edition · Browser preview", "");
+    btn(box, "java", "Play Java", () => goJava(false), "play", "1.21.11", "primary");
+    const links = el("div", box, null, "links");
+    btn(links, "checkJava", "Check device", () => goJava(true), "display");
+    btn(links, "javaHelp", "How to play", guide, "info");
+    const sub = el("div", box, null, "minor");
+    btn(sub, "webcraft", "WebCraft  ·  Separate game", () => refresh(), "worlds");
+    el("div", box, "Unofficial launcher. Not approved by or associated with Mojang or Microsoft.", "legal");
+    pick(f);
+  }
+  function guide() {
+    const box = page("guide", "Play Java", "Use a Microsoft account that owns Minecraft Java Edition.", "Singularity X");
+    for (const [k, v] of [
+      ["1   Check device", "Run the test on this device. Java needs WebGL 2, storage and an internet connection."],
+      ["2   Choose mods", "Select Vanilla · Choose mods. Save your Fabric profile before signing in. The browser has six mod choices. PC saves and mod lists stay separate."],
+      ["3   Start Java", "Sign in through Microsoft and select Start Java 1.21.11. Use a gamepad or keyboard and mouse for play. TV compatibility varies."]
+    ]) {
+      const line = el("p", box);
+      el("strong", line, k);
+      el("span", line, v);
+    }
+    btn(box, "test", "Check device", () => goJava(true), "display", "", "primary");
+    backBtn(box, () => portal("javaHelp"));
+    pick();
+  }
   function page(key, head, desc, eyebrow) {
     state = key;
     focus = [];
     selected = 0;
     panel.textContent = "";
     panel.className = key;
-    document.body.classList.toggle("sub", state !== "home");
+    const isJava = ["portal", "guide", "offline"].includes(state);
+    document.body.classList.toggle("java", isJava);
+    document.body.classList.toggle("sub", state !== "home" && state !== "portal");
+    $("place").textContent = isJava ? "Eclipse" : "Cherry Highlands";
+    $("device").textContent = tv ? "TV edition" : touch ? "Touch controls" : isJava ? "Browser edition" : "Local play";
     if (eyebrow) el("small", panel, eyebrow);
-    el(key === "home" ? "h1" : "h2", panel, head);
+    el(key === "home" || key === "portal" ? "h1" : "h2", panel, head);
     if (desc) el("p", panel, desc);
     const box = el("div", panel);
-    if (key === "home") box.id = "home";
+    if (key === "home" || key === "portal") box.id = "home";
     else box.className = "menu";
     return box;
   }
@@ -163,6 +208,7 @@
       const m = page("notice", "Can’t open WebCraft", err, "Device check");
       btn(m, "retry", "Check again", () => refresh(), "play", "", "primary");
       btn(m, "info", "How to play", controls, "controls");
+      if (javaEntry) backBtn(m, () => portal());
       pick();
       return;
     }
@@ -174,7 +220,8 @@
     const minor = el("div", box, null, "minor");
     btn(minor, "controls", "Controls", controls, "controls");
     btn(minor, "settings", "Settings", settings, "settings");
-    if (!tv && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) btn(minor, "display", "Full screen", fullscreen, "display");
+    if (javaEntry) btn(minor, "toLauncher", "Launcher", () => portal("webcraft"), "back");
+    else if (!tv && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) btn(minor, "display", "Full screen", fullscreen, "display");
     pick(last);
   }
   function fullscreen() {
@@ -264,6 +311,15 @@
     pick();
   }
   function back() {
+    if (state === "portal") return false;
+    if (state === "guide" || state === "offline") {
+      portal("javaHelp");
+      return true;
+    }
+    if ((state === "home" || state === "notice") && javaEntry) {
+      portal("webcraft");
+      return true;
+    }
     if (state === "home" || state === "notice") {
       if (window.tizen) {
         try {
@@ -300,7 +356,10 @@
     }
     let n = selected;
     if (key === "Up" || key === "Down") {
-      if (state === "home") {
+      if (state === "portal") {
+        const rows = [[0], [1, 2], [3]], r = n === 0 ? 0 : n <= 2 ? 1 : 2;
+        n = rows[(r + (key === "Up" ? 2 : 1)) % 3][0];
+      } else if (state === "home") {
         const rows = [[0], [1, 2], focus.length === 6 ? [3, 4, 5] : [3, 4]], r = n === 0 ? 0 : n <= 2 ? 1 : 2;
         const dest = rows[(r + (key === "Up" ? 2 : 1)) % 3];
         n = dest[Math.min(dest.length - 1, rows[r].indexOf(n))];
@@ -501,7 +560,7 @@
   clock();
   setInterval(clock, 1e4);
   pads();
-  refresh();
+  portal();
   if (location.protocol === "https:" && "serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {
   });
 })();
