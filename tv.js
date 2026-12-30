@@ -17,10 +17,11 @@
     }
   }, { capture: true, passive: true });
   let state = "home", last = "play", focus = [], selected = 0, session = null, worlds = [], dbPromise, working = false, err = "", busy = false;
-  const prefs = { quality: "fast", map: false, inspect: true, light: false, food: true };
+  const prefs = { quality: "fast", display: "auto", map: false, inspect: true, light: false, food: true };
   try {
     const p = JSON.parse(localStorage.getItem("sx-tv-settings") || "{}");
     if (["fast", "balanced", "high"].includes(p.quality)) prefs.quality = p.quality;
+    if (["auto", "direct", "safe"].includes(p.display)) prefs.display = p.display;
     for (const k of ["map", "inspect", "light", "food"]) if (typeof p[k] === "boolean") prefs[k] = p[k];
   } catch (e) {
   }
@@ -221,6 +222,11 @@
         store();
         settings(k);
       }, null, prefs[k] ? "On" : "Off");
+    btn(b, "output", "Display", () => {
+      prefs.display = { auto: "safe", safe: "direct", direct: "auto" }[prefs.display];
+      store();
+      settings("output");
+    }, null, { auto: "Automatic", safe: "Compatibility", direct: "Direct" }[prefs.display] + "  ›");
     btn(b, "about", "About WebCraft", about, "info");
     backBtn(b);
     pick(f);
@@ -305,7 +311,7 @@
   }
   const keys = { 37: "Left", 38: "Up", 39: "Right", 40: "Down", 13: "OK", 32: "OK", 8: "Back", 27: "Back", 10009: "Back", 461: "Back", 10252: "Back" };
   for (const type of ["keydown", "keyup"]) addEventListener(type, (e) => {
-    const k = keys[e.keyCode] || { Enter: "OK", Escape: "Back", BrowserBack: "Back", GoBack: "Back", Select: "OK" }[e.key];
+    const k = keys[e.keyCode] || { ArrowLeft: "Left", ArrowRight: "Right", ArrowDown: "Down", ArrowUp: "Up", Enter: "OK", Escape: "Back", BrowserBack: "Back", GoBack: "Back", Select: "OK" }[e.key];
     if (!k || e.altKey || e.ctrlKey || e.metaKey) return;
     if (type === "keyup") {
       if (session && session.port) session.port.postMessage({ input: k, down: false });
@@ -376,7 +382,10 @@
         home();
         return;
       }
+      const safari = /AppleWebKit/i.test(navigator.userAgent) && !/Chrome|Chromium|Tizen|SamsungBrowser/i.test(navigator.userAgent);
+      const compat = prefs.display === "safe" || prefs.display === "auto" && touch && safari;
       const cfg = {
+        compat,
         id: w.id,
         name: w.name,
         vista: w.vista,
@@ -404,6 +413,22 @@
       home();
     }
   }
+  async function cachedGame() {
+    if (!navigator.serviceWorker || !navigator.serviceWorker.controller || !("srcdoc" in HTMLIFrameElement.prototype)) return;
+    const files = ["game.html", "wc-play.css", "game.css", "wc-three.js", "wc-textures.js", "game.js"];
+    const parts = await Promise.all(files.map(async (file) => {
+      const response = await fetch("./" + file, { credentials: "omit" });
+      if (!response.ok) throw Error("Missing local game resource");
+      return response.text();
+    }));
+    let src = parts[0];
+    for (let i = 1; i < files.length; i++) {
+      const css = i < 3, tag = css ? '<link rel="stylesheet" href="' + files[i] + (i === 1 ? "?v=sxwc6" : "") + '">' : '<script src="' + files[i] + '"><\/script>';
+      if (src.indexOf(tag) < 0) throw Error("Game files changed");
+      src = src.replace(tag, () => css ? "<style>" + parts[i] + "</style>" : "<script>" + parts[i] + "<\/script>");
+    }
+    return src;
+  }
   function start(cfg) {
     return new Promise((resolve) => {
       const frame = document.createElement("iframe"), id = cfg.id, job = { frame };
@@ -411,7 +436,6 @@
       frame.setAttribute("sandbox", "allow-scripts allow-pointer-lock");
       frame.allow = "fullscreen; gamepad";
       frame.title = "WebCraft";
-      frame.src = "game.html";
       $("land").textContent = cfg.name;
       $("stage").textContent = cfg.resume ? "Opening saved terrain…" : "Building your world…";
       app.hidden = true;
@@ -460,7 +484,17 @@
       }
       addEventListener("message", ready);
       frame.onerror = () => close("Game files could not load. Check your connection and try again.");
-      document.body.appendChild(frame);
+      (async () => {
+        let local;
+        try {
+          local = await cachedGame();
+        } catch (e) {
+        }
+        if (session !== job) return;
+        if (local) frame.srcdoc = local;
+        else frame.src = "game.html";
+        document.body.appendChild(frame);
+      })();
     });
   }
   hint();

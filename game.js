@@ -8802,7 +8802,23 @@ class Game {
     r.setPixelRatio(sxRatio());
     r.setSize(innerWidth, innerHeight);
     r.autoClear = false;
-    document.getElementById("game").appendChild(r.domElement);
+    this.displayCanvas = r.domElement;
+    if (sxJob.compat) {
+      const output = document.createElement("canvas"), ctx = output.getContext("2d", { alpha: false });
+      if (ctx) {
+        output.style.cssText = "width:100vw;height:100vh";
+        this.displayCanvas = output;
+        this.present = () => {
+          const src = r.domElement;
+          if (output.width !== src.width || output.height !== src.height) {
+            output.width = src.width;
+            output.height = src.height;
+          }
+          ctx.drawImage(src, 0, 0);
+        };
+      }
+    }
+    document.getElementById("game").appendChild(this.displayCanvas);
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(this.settings.fov, innerWidth / innerHeight, 0.05, 1200);
     this.camera.rotation.order = "YXZ";
@@ -9285,7 +9301,7 @@ class Game {
   // ---------------- 输入 ----------------
   lockPointer() {
     if (sxTouch || tvInput || usingPad || !sxPlaying) return;
-    const c = this.renderer.domElement;
+    const c = this.displayCanvas;
     if (document.pointerLockElement !== c && c.requestPointerLock) {
       try {
         const r = c.requestPointerLock();
@@ -9296,7 +9312,7 @@ class Game {
     }
   }
   bindInput() {
-    const c = this.renderer.domElement, inp = this.input;
+    const c = this.displayCanvas, inp = this.input;
     c.addEventListener("mousedown", (e) => {
       this.audio.init();
       if (this.state === "playing" && document.pointerLockElement !== c) {
@@ -10068,7 +10084,7 @@ class Game {
   // ---------------- 主循环 ----------------
   frame(now) {
     requestAnimationFrame((t) => this.frame(t));
-    const spacing = this.state === "paused" ? 150 : sxJob.tv && sxJob.graphics === "fast" ? 1e3 / 30 : sxTouch ? 1e3 / 60 : 0;
+    const spacing = this.state === "paused" ? 150 : (sxJob.tv || sxJob.compat) && sxJob.graphics === "fast" ? 1e3 / 30 : sxTouch ? 1e3 / 60 : 0;
     if (spacing) {
       if (now < (this.nextDraw || 0) - 0.7) return;
       this.nextDraw = Math.max((this.nextDraw || now) + spacing, now + spacing * 0.45);
@@ -10200,6 +10216,7 @@ class Game {
       this.renderer.clearDepth();
       this.renderer.render(this.handScene, this.handCam);
     }
+    if (this.present) this.present();
     if (this.screenshot) {
       this.screenshot = false;
       const a = document.createElement("a");
@@ -22839,7 +22856,7 @@ function tvControls() {
   const keyMap = { 37: "Left", 38: "Up", 39: "Right", 40: "Down", 13: "OK", 8: "Back", 27: "Back", 10009: "Back", 461: "Back", 10252: "Back" };
   for (const event of ["keydown", "keyup"]) window.addEventListener(event, (e) => {
     if (e.target.matches && e.target.matches("input,textarea") && e.key !== "Escape") return;
-    const k = keyMap[e.keyCode] || { Enter: "OK", Escape: "Back", BrowserBack: "Back", GoBack: "Back", Select: "OK" }[e.key];
+    const k = keyMap[e.keyCode] || { ArrowLeft: "Left", ArrowRight: "Right", ArrowDown: "Down", ArrowUp: "Up", Enter: "OK", Escape: "Back", BrowserBack: "Back", GoBack: "Back", Select: "OK" }[e.key];
     if (!k) {
       if (!sxJob.tv && event === "keydown" && game.state === "playing") setRemote(false);
       return;
