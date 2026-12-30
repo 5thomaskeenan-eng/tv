@@ -1,0 +1,25 @@
+#remote{position:fixed;z-index:11;left:2.9%;bottom:6%;color:#fff;font:600 1.8vh/1.2 system-ui,sans-serif;pointer-events:none;text-shadow:0 2px 3px #10101e}
+.tvMode #bottom{bottom:4%}.tvMode #topright{top:4%;right:3%}
+#tvMode{font-size:1.55em;margin-bottom:.3em}
+#tvKeys{display:grid;grid-template-columns:repeat(3,5em);grid-template-rows:repeat(3,2.38em);gap:.23em;align-items:stretch}
+#tvKeys button{background:#121628da;border:1px solid #ffffff50;border-radius:.42em;color:white;font:inherit;pointer-events:auto;touch-action:none;padding:0}
+#tvKeys button:hover,#tvKeys button.held{background:#fff;color:#161729}
+#tvKeys button:nth-child(1){grid-area:2/1}
+#tvKeys button:nth-child(2){grid-area:1/2}
+#tvKeys button:nth-child(3){grid-area:3/2}
+#tvKeys button:nth-child(4){grid-area:2/3}
+#tvKeys button:nth-child(5){grid-area:2/2;color:#1a112b;background:#d2c4ff}
+#tvGuide{padding:.44em .6em;border-radius:.5em;margin-top:.5em;background:#100f21ce}
+.tvMode #sxHud{left:3%;top:5%}
+.tvMode #sxHud button{font-size:2.06vh;padding:.42em .8em;border-radius:.52em}
+#wcPaused{width:26em;font-size:2.3vh;padding:1.18em;max-height:87vh;gap:.65em;background:#101424f7;border-radius:1em;font-family:system-ui,Arial,sans-serif}
+#wcPaused button{font-size:1em;min-height:2.6em;border-radius:.55em}
+#wcPaused h2{font-size:1.68em}
+#wcPaused p{font-size:.92em;line-height:1.3}
+#wcPaused small{font-size:.75em}
+#menu .chosen,#screen .chosen,#wcBag.chosen{outline:3px solid white;outline-offset:2px;box-shadow:0 0 0 5px #563eb1!important;z-index:10}
+#screen .chosen{outline-offset:0}
+#menu #wcPaused button.chosen{background:#e2d9ff;color:#151126}
+@media (max-height:540px){#wcPaused{font-size:14px;max-height:90vh}#wcPaused button{min-height:2.6em}}
+@media (max-width:680px) and (orientation:portrait){#wcPaused{width:85vw;font-size:15px}}
+#sxTouch,#wcAim,#sxRotate{top:0;bottom:0;left:0;right:0}

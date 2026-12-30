@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#101322">
+<meta name="referrer" content="no-referrer">
+<title>WebCraft · Singularity X</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="tv.css">
+</head>
+<body>
+<div id="sky"></div>
+<div id="app">
+<header>
+<div class="brand"><svg viewBox="0 0 64 48" aria-hidden="true"><path fill="#f3f5ff" d="M1 3h16l14 15L46 3h16L40 25 61 46H45L31 32 17 46H1l22-21z"/><path fill="#b9a2ff" d="M1 3h16l22 23-8 7z"/></svg>Singularity X</div>
+<div id="right"><span id="device"></span><span id="time"></span></div>
+</header>
+<main id="panel" aria-live="polite">
+<h1>WebCraft</h1>
+<p>Opening your worlds…</p>
+<noscript>Turn on JavaScript to play WebCraft.</noscript>
+</main>
+<footer><span id="hint">Use the arrows and OK to select</span><span id="place">Cherry Highlands</span></footer>
+</div>
+<div id="loading" hidden><div class="cube"><i></i><i></i><i></i></div><h2 id="land"></h2><p id="stage" role="status"></p><button id="cancel">Cancel</button></div>
+<script src="tv.js"></script>
+</body></html>

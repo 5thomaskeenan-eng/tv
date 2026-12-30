@@ -1,0 +1,86 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--accent:#c5b4ff;--pad:6vw}
+body{margin:0;overflow:hidden;background:#101322;color:#fafaff;font:500 max(16px,2.38vh)/1.32 "Segoe UI",Arial,sans-serif;font-size:2.38vh;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#sky,#app,#loading,iframe{position:fixed;left:0;top:0;width:100%;height:100%;border:0}
+#sky{background:linear-gradient(0deg,#070c19e6,transparent 30%,transparent 80%,#091023aa),linear-gradient(90deg,#090e1dfc 1%,#0b1124e8 23%,#0b102393 47%,#080e1a09 75%),url('vista.jpg') 43% 50% / cover no-repeat}
+#app{display:flex;flex-direction:column;padding:5.7vh var(--pad) 5vh}
+header,footer,.brand,#right,#links,button,.menu button span{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+.brand{font-size:1.13em;font-weight:700;letter-spacing:-.043em}
+.brand svg{height:1.2em;margin-right:.45em}
+#right{font-weight:600;text-shadow:0 2px 6px #10101ba6;font-size:.96em}
+#device{display:flex;align-items:center}
+#device:before{content:"";height:.46em;width:.46em;border-radius:50%;background:#a4f6ca;display:block;margin-right:.52em}
+#time{margin-left:1.25em;border-left:1px solid #ffffff66;padding-left:1.25em;font-variant-numeric:tabular-nums}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:0;padding:2vh 0;animation:open .24s ease-out both}
+h1,h2,p{margin:0}
+h1{font-size:11.4vh;font-weight:750;line-height:1.08;letter-spacing:-.058em;margin-left:-.055em}
+h2{font-size:5.6vh;line-height:1.15;letter-spacing:-.045em}
+p{margin:1vh 0 3.6vh;color:#d9dbec;font-weight:450;font-size:1.08em;max-width:29em}
+small{font-size:.77em;font-weight:700;letter-spacing:.18em;color:var(--accent);margin-bottom:1vh;text-transform:uppercase}
+#home{width:24em;max-width:45vw}
+button{color:inherit;border:1px solid #ffffff2b;padding:0 1.03em;min-height:3em;font-family:inherit;font-weight:600;font-size:1em;line-height:1.2;border-radius:.72em;cursor:pointer;background:#161c30e3;transition:background .16s ease,transform .15s ease;outline:0;touch-action:manipulation;text-align:left}
+button svg{width:1.27em;height:1.27em;flex:none;margin-right:.7em}
+button i{margin-left:auto;font-style:normal;color:var(--accent);font-weight:600;font-size:.93em;padding-left:.6em}
+button.primary{background:#c9b9ff;color:#160f2b;border-color:#c9b9ff;width:100%;min-height:3.2em;font-size:1.09em}
+button.primary i{color:#453670}
+button.active,button:focus{box-shadow:0 0 0 3px #101324,0 0 0 6px #f4f3ff;background:#f6f5ff;color:#151126;transform:translateX(.22em)}
+button.primary.active,button.primary:focus{background:#d0c3ff}
+button.active i,button:focus i{color:#4b348d}
+button:hover:not(.active){border-color:#e4deff}
+#links{margin:1em 0;justify-content:space-between}
+#links button{flex:1;justify-content:center;padding:0 .4em;font-size:.93em}
+#links button+button{margin-left:.85em}
+#links button svg{margin-right:.45em}
+#minor{display:flex;margin-top:1.24em}
+#minor button{font-size:.92em;min-height:2.4em;background:none;padding:0 .64em;border:none;color:#ece9ff}
+#minor button:first-child{margin-left:-.64em}
+#minor button.active,#minor button:focus{background:#efeaff;color:#20162e}
+#minor button+button{margin-left:.6em}
+#minor button svg{width:1.1em;margin-right:.48em}
+footer{color:#d5d6e4;font-size:.91em;text-shadow:0 2px 5px #080916}
+#hint{display:flex;align-items:center}
+kbd{line-height:1.4;font-family:inherit;font-size:.86em;font-weight:600;padding:.13em .48em;border-radius:.42em;border:1px solid #ffffff6e;margin-right:.5em;color:white}
+kbd:not(:first-child){margin-left:1.3em}
+#place{display:flex;align-items:center;font-size:.98em}
+#place:before{content:"";margin-right:.7em;background:#dad7f8;width:1.7em;height:2px}
+.menu{width:27em;max-width:62vw;max-height:55vh;overflow-y:auto;overflow-x:hidden;margin-left:-.48em;padding:.5em .9em .5em .5em;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu button{width:100%;margin-bottom:.82em;min-height:2.88em}
+.menu button:last-child{margin-bottom:0}
+.menu button.back{width:auto;background:transparent;border:0;min-height:2.1em;padding:0 .46em;font-size:.94em}
+.menu button.back.active,.menu button.back:focus{color:white;background:#312848}
+#app.sub + #loading,#loading{background:#0b0f1b}
+body.sub #sky:after{content:"";position:absolute;top:0;bottom:0;left:0;right:0;background:linear-gradient(90deg,#080d1bdb,#0b10234d)}
+.sub p{max-width:30em;font-size:.98em;margin-bottom:1.4vh}
+#panel.help p{max-width:36em;margin-bottom:.67em}
+#panel strong{color:#faf8ff}
+#loading{z-index:20;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#loading p{text-align:center}
+.cube{position:relative;width:2.7em;height:2.7em;transform:rotate(-30deg) skewX(30deg) scaleY(.86);margin-bottom:2.6em;animation:float 1.45s ease-in-out infinite}
+.cube i{position:absolute;background:#d3c7ff;width:100%;height:100%}
+.cube i+i{transform-origin:bottom;transform:translateY(100%) skewX(-45deg) scaleY(1);background:#8460e8;transform-origin:top}
+.cube i:last-child{transform:translateX(-100%) skewY(-45deg);background:#553cb0;transform-origin:right}
+@keyframes open{from{opacity:0;transform:translateY(.45em)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-.35em) rotate(-30deg) skewX(30deg) scaleY(.86)}}
+@media(min-aspect-ratio:2/1),(max-height:530px) and (orientation:landscape){
+body{font-size:3.12vh}h1{font-size:11vh}#app{padding-top:4vh;padding-bottom:3.8vh}
+.menu{max-height:60vh}.menu button{min-height:2.5em;margin-bottom:.72em}
+#minor{margin-top:.7em}#links{margin:.75em 0}#home{max-width:48vw}p{margin-bottom:2vh}
+}
+@media(max-aspect-ratio:6/5){
+body{font-size:2.23vh;font-size:min(4.3vw,2.4vh)}
+#app{padding-top:5vh;padding-bottom:5vh}
+#sky{background:linear-gradient(0deg,#090c17 2%,#090f20ed 36%,#070d1d1f 85%,#090f1dcf),url('vista.jpg') 56% 0 / auto 76% no-repeat}
+#home,.menu{width:100%;max-width:none}
+h1{font-size:14vw}
+h2{font-size:9vw}
+main{justify-content:flex-end;padding-bottom:5vh}
+.sub main{justify-content:center}
+.menu{max-height:57vh;width:calc(100% + 1em)}
+#time,#place{display:none}
+#minor{justify-content:space-between}
+footer{font-size:.84em}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

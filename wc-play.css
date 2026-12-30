@@ -1,0 +1,124 @@
+[hidden]{display:none!important}
+body{background:#12101f;font-family:system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#sxTouch,#wcAim,#sxRotate{position:fixed;inset:0;touch-action:none}
+#sxTouch{pointer-events:none;z-index:4}
+#sxTouch>*{pointer-events:auto}
+#sxHud{position:fixed;left:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));z-index:8;display:flex;gap:7px}
+#sxHud button,#sxTouch button,#wcPaused button,#sxRotate button{font:650 14px system-ui;color:white;border:1px solid #fff5;background:#181128c9;border-radius:14px;min-height:44px;padding:0 16px;cursor:pointer;touch-action:none}
+#sxHud button:hover,#sxTouch button:active,#wcPaused button:hover{background:#734b97}
+#wcStick{width:112px;height:112px;border-radius:50%;background:#15122663;border:2px solid #fff6;position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(28px,env(safe-area-inset-bottom));display:grid;place-items:center}
+#wcStick i{width:48px;height:48px;border-radius:50%;background:#f3eefeae;box-shadow:0 2px 6px #0006}
+#wcActions{display:grid;gap:6px;grid-template-columns:repeat(2,59px);position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(55px,env(safe-area-inset-bottom))}
+#sxTouch button{padding:0 4px;min-height:52px;background:#1a102ea8}
+#sxTouch #wcJump{background:#664d9ccc}
+#sxRotate{display:grid;place-content:center;justify-items:center;gap:18px;background:#141022;z-index:15;text-align:center;padding:30px}
+#sxToast{position:fixed;pointer-events:none;top:15px;left:50%;transform:translateX(-50%);padding:10px 18px;font:550 14px system-ui;background:#1b132add;color:#fff;border-radius:24px;z-index:10;text-align:center}
+#wcPaused{display:grid;gap:12px;padding:24px;border-radius:24px;background:#181329f5;border:1px solid #ffffff20;width:min(410px,90vw);text-shadow:none;text-align:center;max-height:92dvh;overflow:auto}
+#wcPaused small{font-size:11px;letter-spacing:1.6px;color:#d4b8ff}
+#wcPaused h2{color:white;font:bold 26px system-ui;margin:0;text-shadow:none;overflow-wrap:anywhere}
+#wcPaused p{font-size:14px;color:#d4cde1;margin:0 0 6px;line-height:1.45}
+#wcPaused button:first-of-type{background:#d2b3fc;color:#201531}
+.touch #bottom{zoom:var(--sxbars);z-index:7}
+.touch #hotbar{pointer-events:auto;touch-action:none}
+#bottom{pointer-events:none}
+#screen .creative,#screen .panel{zoom:var(--sxgui)}
+#screen{overflow:auto}
+#screen .slot{touch-action:manipulation}
+#sxRotate,#wcPaused,#sxToast,#sxTouch{color:#fff}
+#menu .box.loading{width:min(86vw,440px);padding:20px;border-radius:18px;text-shadow:none;background:#221939;border:0;color:white}
+.box.loading .pbar{width:90%;background:#423852}
+.box.loading .pbar i{background:#cfb2ff}
+@media(max-height:460px){#wcPaused{gap:7px;padding:16px}#wcPaused p{font-size:12px}#wcPaused h2{font-size:20px}#wcPaused button{min-height:44px}#sxToast{font-size:12px;max-width:45vw}}
+
+.touch[data-phase="playing"] #hud{z-index:5}.touch #hotbar .slot{pointer-events:auto}.touch #hotbar img{pointer-events:none}
+#screen .creative .panel{zoom:1} .touch #screen .creative{zoom:var(--sxgui)} .touch #screen .slot{cursor:pointer} .touch #screen .ctab{cursor:pointer}
+
+/* Keep controls readable over bright sky and snow. */
+#hotbar{border-color:#15171a;outline:2px solid #979794;box-shadow:0 0 0 3px #101412c9,0 5px 8px #0005;background:#131918b5}
+#hotbar .slot{border:1px solid #ffffff25;box-shadow:inset 1px 1px #0009,inset -1px -1px #fff2}
+#hotbar .slot.sel{border:3px solid #fffef2;outline:2px solid #141718;box-shadow:inset 0 0 0 2px #969992;background:#ffffff1a}
+#hotbar img{filter:drop-shadow(1px 2px 0 #0006)}
+#hotbar .cnt{font:700 14px/1.1 Consolas,monospace;text-shadow:1px 2px #171915,1px 0 #171915,-1px 0 #171915;bottom:1px;right:2px}
+#crosshair{filter:drop-shadow(1px 1px 0 #0006)}
+#sxHud button,#sxTouch button,#sxTouch #wcJump{border:1px solid #0009;background:#1521258f;border-radius:4px;box-shadow:inset 0 0 0 1px #fff5,inset 0 -3px #0003;text-shadow:1px 1px 1px #000}
+#sxTouch #wcJump{background:#374e4bba}
+#sxHud button:hover,#sxTouch button:active{background:#253738de}
+body.aiming[data-phase=playing]:not(.touch) #sxHud{visibility:hidden}
+body:not(.touch) #sxHud button{padding:0 13px;min-height:34px;font-size:13px}
+#sxToast{border-radius:4px;background:#101718c7;line-height:1.4}
+#bottom{bottom:max(10px,env(safe-area-inset-bottom))}
+.touch #bottom{bottom:max(10px,env(safe-area-inset-bottom))}
+@media(max-height:460px){#wcPaused p:last-of-type{font-size:11px;margin:0}#wcPaused{gap:6px;padding:12px}}
+
+/* Scale the supplied 182×22 hotbar and 24×23 selection at whole-pixel sizes. */
+body.classique #bottom{width:364px;bottom:max(2px,env(safe-area-inset-bottom))}
+.classique #hotbar{height:44px;background:var(--sx-hotbar) center/100% 100% no-repeat;border:none;outline:none;box-shadow:none;padding:2px;image-rendering:pixelated}
+.classique #hotbar .slot,.classique #hotbar .slot.sel{flex:none;box-sizing:border-box;position:relative;width:40px;height:40px;outline:none;margin:0;padding:0;border:none;box-shadow:none;background:transparent}
+.classique #hotbar .slot.sel::before{content:'';position:absolute;inset:-4px -4px -2px;background:var(--sx-hotbar_selection) center/100% 100% no-repeat;image-rendering:pixelated;pointer-events:none}
+.classique #hotbar .slot img{width:32px;height:32px;filter:none}
+.classique #crosshair{width:30px;height:30px;background:var(--sx-crosshair) center/100% 100% no-repeat;mix-blend-mode:difference;image-rendering:pixelated;filter:none}
+.classique #crosshair::before,.classique #crosshair::after{display:none}
+.classique #bars{height:18px;margin:0 2px 2px}
+.classique #hearts i,.classique #food i,.classique #armor i,.classique #air i{margin-right:-2px;image-rendering:pixelated}
+.classique #xpbar{border:none;background:var(--sx-experience_bar_background) center/100% 100% no-repeat;image-rendering:pixelated;height:10px;margin-bottom:6px}
+.classique #xpfill{background:var(--sx-experience_bar_progress) left/364px 10px no-repeat;image-rendering:pixelated}
+.classique #armor,.classique #air{bottom:81px}
+.classique #hotbar .cnt{font-size:16px;bottom:0;right:0}
+.classique:not(.touch) #bottom{zoom:var(--sxHudScale,1)}
+.classique.touch #bottom{bottom:max(6px,env(safe-area-inset-bottom))}
+.classique:not(.touch)[data-phase=playing] #sxHud{opacity:0;transition:opacity .15s}
+.classique:not(.touch)[data-phase=playing] #sxHud:hover,.classique:not(.touch)[data-phase=playing] #sxHud:focus-within{opacity:1}
+.classique #sxToast{border-radius:1px;background:#141411aa;top:max(12px,env(safe-area-inset-top));font-size:14px}
+.classique #wcPaused{border-radius:6px;background:#161819d9;box-shadow:0 4px 14px #0005}
+.classique #wcPaused button{border-radius:3px;background:#595a5a;border:2px solid #121313;box-shadow:inset 1px 1px #ffffff77,inset -2px -2px #12121255;color:#fff;text-shadow:1px 1px #101010}
+.classique #wcPaused button:hover,.classique #wcPaused button:focus-visible{outline:2px solid white;background:#666c71}
+.classique #wcPaused p,.classique #wcPaused small{color:#e1e3e3}
+.wcDisplayHelp{line-height:1.35}
+
+
+.classique #vignette{opacity:.35}
+
+.sxInspect,.sxNutrition{position:fixed;left:50%;transform:translateX(-50%);pointer-events:none;z-index:3;display:flex;align-items:center;color:#fff;text-shadow:1px 1px #111;font:600 14px/1.35 system-ui;background:#191722e8;border:1px solid #d5c1f494;border-radius:5px;box-shadow:0 2px 6px #0003}
+.sxInspect{top:max(12px,env(safe-area-inset-top));padding:7px 12px;gap:10px;max-width:min(360px,48vw)}
+.sxInspect img{width:32px;height:32px;image-rendering:pixelated}
+.sxInspect small{display:block;color:#cebcff}
+.sxNutrition{bottom:134px;white-space:pre;padding:3px 8px;color:#ffdc91;font-size:12px}
+#food .sxFed{box-shadow:inset 0 -2px #ffc342}
+#food .sxGain{background-color:#58ff9588}
+#topright:has(.sxMap){zoom:1;z-index:5}
+.sxMap{gap:1px!important}
+.sxMap #minimap{border-radius:50%}
+#sxWhere{font:600 12px monospace;letter-spacing:1px;color:white;background:#151219b8;padding:4px 7px;border-radius:4px;white-space:pre}
+#sxHud #sxMagnify{padding:0 10px}
+#sxMagnify:active{background:#795fa4}
+body:not([data-phase=playing]) :is(.sxInspect,.sxNutrition,.sxMap),body:has(#sxToast:not([hidden])) .sxInspect{display:none!important}
+#sxHud:has(#sxMagnify){gap:4px}
+.sxModsControls,.sxBookTop{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.sxModsControls button{flex:1}
+.sxBook{font:15px/1.35 system-ui;color:#faf8ff;width:min(480px,92vw);text-align:left;overflow:auto;max-height:90dvh;padding:14px 18px;box-sizing:border-box;border:1px solid #5b5068;background:#18171df7;border-radius:12px;text-shadow:none}
+.sxBookTop{position:sticky;top:-14px;background:#1a1920;padding:10px 0;font-size:19px;z-index:1}
+.sxBook button,.sxBook input{box-sizing:border-box;padding:9px 14px;min-height:40px;border-radius:7px;font:600 14px system-ui;color:white;border:1px solid #ffffff36;background:#40384c;cursor:pointer}
+.sxBook input{width:100%;margin-bottom:7px;background:#100e16;cursor:text}
+.sxBook button:hover,.sxBook button:focus-visible{background:#735a8b}
+.sxModInfo,.sxRecipe{padding:10px 0;border-bottom:1px solid #ffffff21;overflow-wrap:anywhere}
+.sxBook small,.sxRecipe span{display:block;font-size:13px;color:#d4cbdd;margin:4px 0}
+.sxRecipe{display:flex;align-items:center;gap:10px}
+.sxRecipe>img{width:31px;height:31px}
+.sxRecipe img{image-rendering:pixelated}
+.sxRecipe>div:first-of-type{flex:1}
+.sxRecipe small{color:#d7baff}
+.sxRGrid{display:grid;gap:2px;flex-shrink:0}
+.sxRGrid span{width:23px;height:23px;display:grid;place-items:center;background:#474351;margin:0}
+.sxRGrid span img{width:21px;height:21px}
+.sxMore{width:100%;margin-top:8px}
+@media(min-height:900px) and (min-width:1151px){body.classique:not(.touch) .sxNutrition{bottom:175px}}
+@media(max-height:500px){
+ .sxMap #minimap{width:80px!important;height:80px!important}
+ #sxWhere{font-size:10px;letter-spacing:0;padding:3px}
+ .sxNutrition{bottom:calc(112px * var(--sxbars,1));font-size:11px}
+ .sxInspect{padding:5px 8px;font-size:12px;max-width:37vw}
+ .sxInspect img{width:24px;height:24px}
+ #sxHud:has(#sxMagnify) button{padding:0 9px;font-size:12px}
+}
+@media(max-width:640px){.touch .sxInspect{top:60px}.sxBook{padding:8px 12px}}
+
